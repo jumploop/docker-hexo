@@ -7,7 +7,7 @@ docker-hexo 是一个单阶段 Docker 镜像，将 Hexo 博客环境、依赖工
 ## 组件关系
 
 ```
-Dockerfile (node:20-slim)
+Dockerfile (node:26-slim)
 ├── 系统层: git, openssh, gh, locales, build-essential
 ├── Node 层: pm2, hexo-cli, cnpm, nrm, gulp
 └── 应用层: entrypoint.sh, hexo_run.js, userRun.sh

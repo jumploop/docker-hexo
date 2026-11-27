@@ -13,9 +13,16 @@ All notable changes to this project are documented in this file.
 - `Dockerfile`: `HEALTHCHECK` for hexo server HTTP 200 monitoring
 
 ### Changed
+- `Dockerfile`: base image upgraded from `node:20-slim` to `node:26-slim` (Node.js 26 LTS, Debian 13); Node.js 20 is EOL
+- `Dockerfile`: install global npm packages with audit/fund/update-notifier disabled and purge npm/apt caches in the same layer
+- `Dockerfile`: remove man/info pages to reduce image size; healthcheck now targets `127.0.0.1` with a 5s timeout and fail-fast
+- CI: image tags `node20` → `node26`
 - `docs/ARCHITECTURE.md`: document HEALTHCHECK and USER design decisions
 - `AGENTS.md`: update entrypoint flow description, add new experience library references
 - `docs/CHANGELOG.md`: restructured to Keep a Changelog format
+
+### Security
+- `Dockerfile`: verify the GitHub CLI APT repository key fingerprint before trusting the repository
 
 ## [0.1.0] - 2026-06-07
 

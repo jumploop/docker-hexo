@@ -16,7 +16,7 @@
 ## 项目结构
 
 ```
-├── Dockerfile              # 构建 node:20-slim 基础镜像
+├── Dockerfile              # 构建 node:26-slim 基础镜像
 ├── entrypoint.sh           # 容器入口：初始化博客、SSH密钥、启动pm2
 ├── hexo_run.js             # pm2 管理的 Hexo 服务进程
 ├── userRun.sh              # 用户自定义启动脚本（可被挂载覆盖）
@@ -29,7 +29,7 @@
 
 ## 关键细节
 
-- **基础镜像**：本地 `node:20-slim`，远程 `origin/master` 已升级到 `node:26-slim` — 两个分支已分叉。
+- **基础镜像**：`node:26-slim`（Node.js 26 LTS，Debian 13），使用 GitHub CLI 官方 APT 源并校验密钥指纹。
 - **入口流程**：`entrypoint.sh` → 若 `/app` 为空则 `hexo init` → 安装插件和 `requirements.txt` → 生成 SSH 密钥 → 配置 Git → 执行 `userRun.sh` → `pm2 start /hexo_run.js` → `pm2 logs`。
 - **包管理器**：所有 npm 操作使用 **cnpm**（淘宝 npm 镜像），非 npm。
 - **用户定制**：编辑 `/app/userRun.sh` 添加启动命令，或在博客卷中添加 `requirements.txt` 安装插件。
@@ -41,7 +41,7 @@
 - **CI 触发**：`main`/`master` 推送（Dependabot 合并 PR 时触发）、手动调度
 - **多架构构建**：`linux/amd64,linux/arm64`（QEMU + Buildx）
 - **版本来源**：从 `package.json` 的 `dependencies.hexo` 读取，Dependabot 检测到 hexo 新版本自动发 PR
-- **镜像标签**：`bloodstar/hexo:latest`、`bloodstar/hexo:node20`、`bloodstar/hexo:{hexo-ver}-node20`（例：`8.1.2-node20`）
+- **镜像标签**：`bloodstar/hexo:latest`、`bloodstar/hexo:node26`、`bloodstar/hexo:{hexo-ver}-node26`（例：`8.1.2-node26`）
 - **所需 Secret**：`DOCKER_USERNAME`、`DOCKER_PASSWORD`
 - **Renovate**：`renovate.json` 启用 base 配置自动更新
 - **Dependabot**：npm + Docker 双生态每日扫描（`.github/dependabot.yml`）

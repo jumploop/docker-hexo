@@ -114,8 +114,8 @@ hexo-generator-feed
 | Tag | Description |
 |-----|-------------|
 | `latest` | Latest stable build |
-| `node20` | Latest build based on Node.js 20 |
-| `{hexo-ver}-node20` | Specific hexo + node version (e.g. `7.3.0-node20`) |
+| `node26` | Latest build based on Node.js 26 LTS |
+| `{hexo-ver}-node26` | Specific hexo + node version (e.g. `8.1.2-node26`) |
 
 ## Resources
 
