@@ -40,5 +40,5 @@ jobs:
           push: true
           tags: |
             jumploop/hexo:latest
-            jumploop/hexo:node20
-            jumploop/hexo:${{ steps.hexo-version.outputs.version }}-node20
+            jumploop/hexo:node26
+            jumploop/hexo:${{ steps.hexo-version.outputs.version }}-node26
