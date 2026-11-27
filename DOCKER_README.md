@@ -117,6 +117,13 @@ hexo-generator-feed
 | `node26` | Latest build based on Node.js 26 LTS |
 | `{hexo-ver}-node26` | Specific hexo + node version (e.g. `8.1.2-node26`) |
 
+Images are also published to GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/jumploop/docker-hexo:latest
+docker pull ghcr.io/jumploop/docker-hexo:node26
+```
+
 ## Resources
 
 - [GitHub Repository](https://github.com/appotry/docker-hexo) — source code, issues, PRs

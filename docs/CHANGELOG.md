@@ -17,6 +17,7 @@ All notable changes to this project are documented in this file.
 - `Dockerfile`: install global npm packages with audit/fund/update-notifier disabled and purge npm/apt caches in the same layer
 - `Dockerfile`: remove man/info pages to reduce image size; healthcheck now targets `127.0.0.1` with a 5s timeout and fail-fast
 - CI: image tags `node20` → `node26`
+- CI: publish the same multi-arch image tags to GitHub Container Registry (`ghcr.io`)
 - `docs/ARCHITECTURE.md`: document HEALTHCHECK and USER design decisions
 - `AGENTS.md`: update entrypoint flow description, add new experience library references
 - `docs/CHANGELOG.md`: restructured to Keep a Changelog format

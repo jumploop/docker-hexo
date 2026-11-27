@@ -42,7 +42,8 @@
 - **多架构构建**：`linux/amd64,linux/arm64`（QEMU + Buildx）
 - **版本来源**：从 `package.json` 的 `dependencies.hexo` 读取，Dependabot 检测到 hexo 新版本自动发 PR
 - **镜像标签**：`bloodstar/hexo:latest`、`bloodstar/hexo:node26`、`bloodstar/hexo:{hexo-ver}-node26`（例：`8.1.2-node26`）
-- **所需 Secret**：`DOCKER_USERNAME`、`DOCKER_PASSWORD`
+- **GitHub 镜像**：`ghcr.io/jumploop/docker-hexo:latest`、`:node26`、`:{hexo-ver}-node26`
+- **所需 Secret**：`DOCKER_USERNAME`、`DOCKER_PASSWORD`；GHCR 使用自动提供的 `GITHUB_TOKEN`（需 `packages: write`）
 - **Renovate**：`renovate.json` 启用 base 配置自动更新
 - **Dependabot**：npm + Docker 双生态每日扫描（`.github/dependabot.yml`）
 - **Stale**：自动标记 60 天无活动 Issue/PR（`.github/workflows/stale.yml`）
